@@ -1,0 +1,59 @@
+/* Capas de luz y sombra para simular una superficie metálica en relieve. */
+.button,
+.button.primary,
+.button.nav-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #87938d;
+  border-radius: 999px;
+  color: #102b23;
+  background: linear-gradient(
+    165deg,
+    #fff 0%,
+    #edf2ef 20%,
+    #c3cdc7 46%,
+    #e8eeea 51%,
+    #b7c4bc 78%,
+    #e0e8e2 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 2px rgba(52, 74, 63, 0.22),
+    0 4px 0 #82928a,
+    0 7px 13px rgba(16, 39, 31, 0.2);
+  text-shadow: 0 1px rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1px 2px 50%;
+  border-radius: 999px 999px 50% 50%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), transparent);
+  pointer-events: none;
+}
+
+.button:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -2px 2px rgba(52, 74, 63, 0.22),
+    0 6px 0 #82928a, 0 10px 16px rgba(16, 39, 31, 0.23);
+}
+
+.button:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px rgba(52, 74, 63, 0.22), 0 1px 0 #82928a;
+}
+
+.button:focus-visible {
+  outline: 3px solid #bc6e53;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

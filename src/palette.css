@@ -1,0 +1,45 @@
+/* Luma: verde botella, beige y madera chocolate. */
+:root {
+  --luma-green: #18372e;
+  --luma-green-deep: #0c2921;
+  --luma-green-light: #315d4c;
+  --luma-beige: #f7f1e6;
+  --luma-sand: #e4d6be;
+  --luma-chocolate: #583a2b;
+  --luma-chocolate-light: #76503b;
+  --luma-white: #fff;
+  color: var(--luma-green);
+  background: var(--luma-beige);
+}
+
+header { background: rgba(247, 241, 230, 0.97); border-color: #d8c9b2; }
+.brand span, .eyebrow, .card > span, .steps span, td { color: var(--luma-chocolate-light); }
+.hero { background: linear-gradient(115deg, var(--luma-beige) 0 62%, var(--luma-green-light) 62%, var(--luma-green-deep) 100%); }
+.hero-art { border-color: #d9c6a7; }
+.mannequin:before { background: var(--luma-green); }
+.spool { border-color: var(--luma-chocolate-light); box-shadow: inset 0 0 0 8px var(--luma-green); }
+.trust, .company, .card, table { background: var(--luma-white); }
+.process, .panel-count { background: var(--luma-sand); }
+.note { border-left-color: var(--luma-chocolate-light); }
+.company aside, .cta { background: linear-gradient(135deg, var(--luma-green-light), var(--luma-green-deep)); }
+footer { background: #0b211b; }
+.panel { background: var(--luma-beige); }
+.panel-top { border-bottom-color: #d8c9b2; }
+.status { background: #ead9c9; color: #4c3022; }
+.status.atendida { background: #deebe2; color: #245b38; }
+
+/* Cromo ligeramente cálido para acompañar la madera y el verde. */
+.button, .button.primary, .button.nav-button {
+  border-color: #898d80;
+  color: #16352b;
+  background: linear-gradient(165deg, #fff 0%, #f5f2e9 20%, #c8cec3 46%, #f0eee3 51%, #b6c0b2 78%, #e6e5d8 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.95), inset 0 -2px 2px rgba(52,74,63,.22), 0 4px 0 #788b7d, 0 7px 13px rgba(16,39,31,.2);
+}
+.button:hover { box-shadow: inset 0 1px 1px #fff, inset 0 -2px 2px rgba(52,74,63,.22), 0 6px 0 #788b7d, 0 10px 16px rgba(16,39,31,.23); }
+.button:active { box-shadow: inset 0 2px 4px rgba(52,74,63,.22), 0 1px 0 #788b7d; }
+a:focus-visible, .button:focus-visible { outline-color: var(--luma-chocolate-light); }
+
+@media (max-width: 800px) {
+  .hero { background: var(--luma-beige); }
+  .hero-art { background: linear-gradient(135deg, var(--luma-green-light), var(--luma-green-deep)); }
+}

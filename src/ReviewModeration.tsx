@@ -1,0 +1,11 @@
+import { useCallback, useEffect, useState } from 'react'
+
+type Review = { id: string; nombre: string; puntuacion: number; comentario: string; fecha: string; estado: 'pendiente' | 'aprobada' | 'rechazada' }
+export default function ReviewModeration() {
+  const [reviews, setReviews] = useState<Review[]>([])
+  const [error, setError] = useState('')
+  const load = useCallback(async () => { try { const response = await fetch('/api/admin/resenas'); if (!response.ok) throw new Error(); setReviews(await response.json()); setError('') } catch { setError('No se pueden cargar las reseñas. Comprueba que el backend está en marcha.') } }, [])
+  useEffect(() => { void load() }, [load])
+  async function change(id: string, estado: Review['estado']) { try { const response = await fetch(`/api/admin/resenas/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ estado }) }); if (!response.ok) throw new Error(); await load() } catch { setError('No se ha podido actualizar la reseña.') } }
+  return <section aria-labelledby="moderation-title"><div className="panel-heading"><div><p className="panel-label">Moderación</p><h2 id="moderation-title">Reseñas</h2><p>{reviews.filter(review => review.estado === 'pendiente').length} pendientes de revisión</p></div><button className="button outline" onClick={() => void load()}>Actualizar reseñas</button></div>{error && <p className="panel-error" role="alert">{error}</p>}{reviews.length === 0 && !error && <p>Aún no hay reseñas.</p>}{reviews.map(review => <article className="request" key={review.id}><div className="request-header"><div><h3>{review.nombre}</h3><p>{review.puntuacion > 0 && `${review.puntuacion} de 5 estrellas · `}{new Date(review.fecha).toLocaleDateString('es-ES')}</p></div><span className="status">{review.estado}</span></div><p className="request-message">{review.comentario}</p><div className="request-actions">{review.estado !== 'aprobada' && <button className="button primary" onClick={() => void change(review.id, 'aprobada')}>Aprobar</button>}{review.estado !== 'rechazada' && <button className="button outline" onClick={() => void change(review.id, 'rechazada')}>Rechazar</button>}</div></article>)}</section>
+}
